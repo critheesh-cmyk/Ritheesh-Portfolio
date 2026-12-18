@@ -1,0 +1,21 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js build & types
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Local environment & logs
+.env*
+*.log
+npm-debug.log*
+
+# macOS artifacts
+.DS_Store
+
+# Local visual reference media (contains >100MB screen recording)
+/reference/

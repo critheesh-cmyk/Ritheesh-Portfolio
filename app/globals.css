@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-fog-dark: #4e5466;
+  --color-fog-deep: #222734;
+  --color-fog-mid: #8d93a5;
+  --color-fog-light: #b9bdca;
+  --color-snow: #e4e8f1;
+  --color-ice-glow: #cfe4ff;
+  --color-white: #ffffff;
+  --color-lemon: #fff21a;
+  --color-burgundy: #a31c1b;
+}
+
+@layer base {
+  html {
+    background: linear-gradient(180deg, #b9bdca 0%, #8d93a5 48%, #4e5466 100%);
+    background-color: var(--color-fog-dark);
+    color: var(--color-white);
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: transparent;
+    color: var(--color-white);
+    font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--color-lemon);
+    color: #171717;
+  }
+}
+
+/* Visible accessible keyboard focus ring */
+:where(a, button, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid #fff21a;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px rgba(24, 29, 40, 0.85);
+}
+
+/* Fluid typography scales */
+.type-wordmark {
+  font-family: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1rem, 2.2vw, 1.45rem);
+  letter-spacing: 0.08em;
+}
+
+.type-hero {
+  font-family: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.7rem, 3.85vw, 3.45rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+.type-section-title {
+  font-family: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.75rem, 3.9vw, 3.35rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.type-contact-title {
+  font-family: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.95rem, 4.8vw, 4.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+/* Accessible dark scrim surfaces ensuring >= 4.5:1 contrast over misty grey-blue 3D background */
+.arctic-scrim {
+  background: linear-gradient(
+    145deg,
+    rgba(24, 29, 40, 0.78) 0%,
+    rgba(35, 41, 56, 0.68) 100%
+  );
+  border: 1px solid rgba(228, 232, 241, 0.24);
+  box-shadow:
+    0 24px 60px -24px rgba(13, 16, 24, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+}
+
+.arctic-scrim-hero {
+  background: linear-gradient(
+    145deg,
+    rgba(19, 24, 34, 0.56) 0%,
+    rgba(30, 36, 50, 0.46) 100%
+  );
+  border: 1px solid rgba(228, 232, 241, 0.22);
+  box-shadow:
+    0 18px 46px -22px rgba(13, 16, 24, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+}
+
+.arctic-scrim-soft {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(24, 29, 40, 0.66) 0%,
+    rgba(34, 39, 52, 0.42) 62%,
+    rgba(34, 39, 52, 0) 100%
+  );
+}
+
+.hud-text-glow {
+  text-shadow:
+    0 2px 14px rgba(14, 18, 28, 0.72),
+    0 0 22px rgba(207, 228, 255, 0.26);
+}
+
+/* Faint atmospheric dot-grid overlay */
+.hud-dot-grid {
+  background-image: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.22) 1px,
+    transparent 1px
+  );
+  background-size: 36px 36px;
+}
+
+/* Native dialog top-layer animation per modern-web-guidance */
+dialog.case-dialog {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.case-dialog {
+    transform: translateY(16px) scale(0.98);
+  }
+}
+
+:is(dialog.case-dialog[open]):where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(0) scale(1);
+
+    @starting-style {
+      transform: translateY(16px) scale(0.98);
+    }
+  }
+}
+
+dialog.case-dialog::backdrop {
+  background-color: rgba(18, 22, 32, 0);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+:is(dialog.case-dialog[open]):where(:not([data-closing]))::backdrop {
+  background-color: rgba(18, 22, 32, 0.72);
+  backdrop-filter: blur(8px);
+
+  @starting-style {
+    background-color: rgba(18, 22, 32, 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.case-dialog,
+  dialog.case-dialog::backdrop {
+    transition-duration: 0.08s;
+  }
+}
